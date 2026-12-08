@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>尾牙現場・連續高速核銷掃碼槍</title>
+  <title>尾牙兌獎・核銷掃碼槍</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@
     <div class="bg-zinc-900 border border-emerald-500/40 rounded-3xl p-7 shadow-2xl space-y-5">
       <div class="text-center">
         <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold tracking-widest mb-2">HIGH-SPEED SCANNER</span>
-        <h1 class="text-2xl font-black text-white">尾牙兌獎・高速連續掃碼槍</h1>
+        <h1 class="text-2xl font-black text-white">尾牙兌獎・核銷掃碼槍</h1>
         <p class="text-zinc-400 text-xs mt-1">請輸入工作人員密碼啟動鏡頭</p>
       </div>
 
@@ -55,7 +55,7 @@
       <p id="login-msg" class="text-red-400 text-sm font-bold text-center hidden"></p>
 
       <button id="btn-start" onclick="handleVerifyAndStart()" class="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-lg shadow-lg active:scale-95 transition">
-        啟動連續掃碼鏡頭
+        啟動掃碼鏡頭
       </button>
     </div>
   </div>
@@ -67,8 +67,8 @@
       <div class="flex items-center gap-2.5">
         <span id="status-dot" class="w-3.5 h-3.5 rounded-full bg-emerald-400 animate-pulse"></span>
         <div>
-          <p id="status-title" class="text-sm font-black text-emerald-300">連續掃碼運作中</p>
-          <p id="status-sub" class="text-[11px] text-zinc-400">對準 QR Code 自動核銷（約 3 秒/人）</p>
+          <p id="status-title" class="text-sm font-black text-emerald-300">掃碼運作中</p>
+          <p id="status-sub" class="text-[11px] text-zinc-400">對準 QR Code 自動核銷</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5">
@@ -258,7 +258,7 @@
       .then(function(r) { return r.json(); })
       .then(function(res) {
         btn.disabled = false;
-        btn.innerText = '啟動連續掃碼鏡頭';
+        btn.innerText = '啟動掃碼鏡頭';
         if (!res.success) {
           msgEl.innerText = '密碼錯誤，請重新輸入！';
           msgEl.classList.remove('hidden');
@@ -273,7 +273,7 @@
       })
       .catch(function(err) {
         btn.disabled = false;
-        btn.innerText = '啟動連續掃碼鏡頭';
+        btn.innerText = '啟動掃碼鏡頭';
         msgEl.innerText = '連線失敗，請檢查網路或 GAS 網址設定。';
         msgEl.classList.remove('hidden');
       });
@@ -370,7 +370,7 @@
     }
 
     function executeVerifyRequest(qrPayload, confirmGroup) {
-      setScannerLockState(true, '⏳ 雲端核銷驗證中...');
+      setScannerLockState(true, '⏳ 核銷驗證中...');
       var panel = document.getElementById('result-panel');
       panel.className = 'flex-1 min-h-[175px] rounded-3xl bg-zinc-900 border-2 border-amber-400/60 p-5 flex flex-col justify-center items-center text-center';
       panel.innerHTML = '<p class="text-amber-300 text-xl font-black animate-pulse">正在核對資格與寫入紀錄...</p>' +
